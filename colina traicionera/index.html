@@ -455,4 +455,6 @@ if('ontouchstart' in window){const mk=(css,txt)=>{const d=document.createElement
  const ba=mk('right:26px;bottom:170px;width:76px;height:76px','⚔');ba.ontouchstart=e=>{e.preventDefault();doAtk()};bj.ontouchstart=e=>{e.preventDefault();TCH.j=1;doJump()};bj.ontouchend=()=>{TCH.j=0};bg.ontouchstart=e=>{e.preventDefault();TCH.g=1};bg.ontouchend=()=>{TCH.g=0}}
 restart();setChar();setTimeout(()=>{$('ld').style.display='none'},500);$('cre').style.display='none';C.position.set(-1.2,H(1.5)+2,-1.5+4.6);LK.set(-1.2,H(1.5)+1.1,-1.5);
 let last=performance.now();(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(photo)photoCam();else if(!paused)upd(dt);R.render(S,C)})(last);
-</script></body></html>
+</script>
+</body>
+</html>
