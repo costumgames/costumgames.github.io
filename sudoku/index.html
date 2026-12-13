@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sudoku Maestro</title><style>
+:root{--bg:#e3ebef;--pn:#f6f9fa;--ln:#aebdc6;--lb:#172a3a;--tx:#172a3a;--mu:#5f7686;--ac:#e8590c;--er:#d62839;--se:#9ec5f0;--hl:#d3e2ea;--sm:#cfe8dc;--us:#2a6fdb}
+body.d{--bg:#10151c;--pn:#16283a;--ln:#2c4257;--lb:#7fb2d9;--tx:#e4edf4;--mu:#7f97aa;--ac:#ff8a4c;--er:#ff6b6b;--se:#235b8c;--hl:#17324a;--sm:#1f4d44;--us:#6cb4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Avenir Next","Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:26px;margin:0;font-weight:800;letter-spacing:-.02em}h1 span{color:var(--ac)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ib{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 11px}
+.lv{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 9px;padding:13px 16px;background:var(--pn);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:4px 12px 12px 4px;text-align:left}
+.lv:hover{background:var(--hl)}.lv b{font-size:18px}.lv small{color:var(--mu);display:block;margin-top:2px}.lv i{font-style:normal;color:var(--mu);font-size:13px;text-align:right}
+.st{display:flex;gap:8px;margin-top:14px}.st div{flex:1;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mu)}.st b{display:block;font-size:20px;color:var(--tx)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-variant-numeric:tabular-nums}
+#b{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--lb);border-radius:6px;overflow:hidden;background:var(--pn)}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6.4vw,30px);border:1px solid var(--ln);color:var(--us);cursor:pointer;font-weight:500}
+.c.g{color:var(--tx);font-weight:800}.c.p{background:var(--hl)}.c.m{background:var(--sm)}.c.s{background:var(--se)}.c.e{color:var(--er);font-weight:800}
+.c.br{border-right:2px solid var(--lb)}.c.bb{border-bottom:2px solid var(--lb)}
+.c i{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-style:normal}
+.c i b{font-size:clamp(7px,2.4vw,11px);font-weight:500;color:var(--mu);display:flex;align-items:center;justify-content:center}
+.t{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.t button{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 0;font-size:12px;color:var(--mu);line-height:1.5}
+.t button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.n{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.n button{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 0;font-size:24px;line-height:1;font-weight:600}.n button small{display:block;font-size:10px;color:var(--mu);font-weight:400;margin-top:3px}.n button:disabled{opacity:.25}
+.op{margin:12px 2px;font-size:13px;color:var(--mu)}
+#ov{position:fixed;inset:0;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}#ov[hidden]{display:none}
+#ov div{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:26px;text-align:center;max-width:340px;width:100%}#ov h2{margin:0 0 8px;font-size:26px}#ov p{margin:6px 0;color:var(--mu)}
+#ov button{margin:12px 4px 0;padding:10px 16px;background:var(--ac);color:#fff;border:0;border-radius:8px;font-weight:700}#ov button.g{background:var(--hl);color:var(--tx)}
+.c.h{box-shadow:inset 0 0 0 3px var(--ac)}#hm{min-height:2.6em;margin:10px 2px 0;font-size:13px;color:var(--mu)}#pr{margin:6px 2px;font-size:13px;color:var(--mu)}#lb{font-size:12px;text-align:center;flex:1}.top{gap:6px}
+.op2{display:flex;gap:14px;flex-wrap:wrap;margin:6px 2px;font-size:14px;color:var(--mu)}.op2 select{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px}.row{display:flex;gap:8px;margin-top:10px}.row .ib{flex:1;font-size:13px}.tc{margin-top:10px;font-size:12px;color:var(--mu)}
+</style></head><body><div id="app"><header><h1>sudoku<span>.</span>maestro</h1><button class="ib" id="th" title="Cambiar tema">◐</button></header>
+<main id="menu"></main>
+<main id="game" hidden><div class="top"><button class="ib" id="bk">← Menú</button><b id="lb"></b><span id="tm">0:00</span><span id="ms"></span></div>
+<div id="b"></div><div id="hm"></div><div id="pr"></div><button class="ib" id="pl" hidden>Validar y jugar</button>
+<div class="t"><button id="ud">↶<br>Deshacer</button><button id="er">⌫<br>Borrar</button><button id="no">✎<br>Notas</button><button id="au">▦<br>Autonotas</button><button id="hi">💡<br>Pista</button></div>
+<div class="n" id="n"></div>
+<p class="op"><button class="ib" id="sh">Copiar código del puzle</button><br>Teclado: 1–9 colocar · 0/Supr borrar · N notas · Z deshacer · flechas mover</p></main></div><div id="ov" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+//LOGIC_START
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pc=m=>{let n=0;while(m){m&=m-1;n++}return n};
+function cands(g,i){const r=i/9|0,c=i%9;let m=0;for(let k=0;k<9;k++){m|=1<<g[r*9+k];m|=1<<g[k*9+c]}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++)m|=1<<g[(br+a)*9+bc+b];return ~m&0x3fe}
+function pick(g){let b=-1,bm=0,bn=10;for(let i=0;i<81;i++)if(!g[i]){const m=cands(g,i),n=pc(m);if(n<bn){bn=n;b=i;bm=m;if(n<2)break}}return[b,bm,bn]}
+function count(g,lim){const[b,bm]=pick(g);if(b<0)return 1;let t=0;for(let v=1;v<10&&t<lim;v++)if(bm>>v&1){g[b]=v;t+=count(g,lim-t);g[b]=0}return t}
+function shuf(a,R){for(let k=a.length-1;k>0;k--){const j=R()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a}
+function fill(g,R){const[b,bm]=pick(g);if(b<0)return true;const vs=[];for(let v=1;v<10;v++)if(bm>>v&1)vs.push(v);for(const v of shuf(vs,R)){g[b]=v;if(fill(g,R))return true}g[b]=0;return false}
+function make(clues,seed){const R=rng(seed),s=Array(81).fill(0);fill(s,R);const p=s.slice();let left=81;for(const i of shuf([...Array(81).keys()],R)){if(left<=clues)break;const v=p[i];p[i]=0;if(count(p.slice(),2)===1)left--;else p[i]=v}return{sol:s,pz:p}}
+//LOGIC_END
+const LV={facil:['Fácil',42,'#2f9e6b','Empiezas con 42 números ya puestos'],medio:['Medio',34,'#3b82f6','Empiezas con 34 números'],dificil:['Difícil',28,'#e8590c','Empiezas con 28 números'],imposible:['Imposible',0,'#d62839','Mínimo de números: no sobra ninguno'],diario:['Reto diario',0,'#7b4fd6','Mismo puzle para todos, uno al día']};
+const lvn=l=>(LV[l]||['Personalizado'])[0];
+const TX={ns:['Candidato único','Una celda en la que solo cabe un número: los otros ya están en su fila, columna o caja.'],hs:['Oculto único','Dentro de una fila, columna o caja, un número solo tiene una celda donde puede ir, aunque esa celda admita más candidatos.'],pt:['Pareja apuntadora','Si en una caja un número solo cabe en una misma línea, ese número no puede ir en el resto de esa línea fuera de la caja.'],np:['Pareja desnuda','Dos celdas de una misma fila, columna o caja con los mismos dos candidatos: esos números son suyos y se quitan del resto.'],xw:['X-Wing','Un número que en dos filas solo cabe en las mismas dos columnas forma un rectángulo: se elimina del resto de esas columnas (o filas, al revés).']};
+const RK={ns:1,hs:2,pt:3,np:4,xw:5};
+const UN=k=>k<9?'la fila '+(k+1):k<18?'la columna '+(k-8):'la caja '+(k-17);
+const units=[];for(let r=0;r<9;r++)units.push([...Array(9)].map((_,c)=>r*9+c));for(let c=0;c<9;c++)units.push([...Array(9)].map((_,r)=>r*9+c));for(let b=0;b<9;b++)units.push([...Array(9)].map((_,k)=>((b/3|0)*3+(k/3|0))*9+(b%3)*3+k%3));
+const PE=Array.from({length:81},(_,i)=>{const r=i/9|0,c=i%9;return[...Array(81).keys()].filter(j=>j!=i&&((j/9|0)==r||j%9==c||((j/9|0)/3|0)==(r/3|0)&&((j%9)/3|0)==(c/3|0)))});
+function nextStep(g,cd){
+ for(let i=0;i<81;i++)if(!g[i]&&pc(cd[i])==1)return{t:'ns',set:[i,Math.log2(cd[i])],cells:[i]};
+ for(let k=0;k<27;k++)for(let v=1;v<10;v++){const cs=units[k].filter(i=>!g[i]&&cd[i]>>v&1);if(cs.length==1)return{t:'hs',set:[cs[0],v],cells:cs,u:k}}
+ for(let k=18;k<27;k++)for(let v=1;v<10;v++){const cs=units[k].filter(i=>!g[i]&&cd[i]>>v&1);if(cs.length<2)continue;for(const[f,o]of[[i=>i/9|0,0],[i=>i%9,9]])if(cs.every(i=>f(i)==f(cs[0]))){const el=units[o+f(cs[0])].filter(i=>!g[i]&&!cs.includes(i)&&cd[i]>>v&1);if(el.length)return{t:'pt',elim:el.map(i=>[i,1<<v]),cells:cs.concat(el),d:v}}}
+ for(let k=0;k<27;k++){const u=units[k],p=u.filter(i=>!g[i]&&pc(cd[i])==2);for(let a=0;a<p.length;a++)for(let b=a+1;b<p.length;b++)if(cd[p[a]]==cd[p[b]]){const m=cd[p[a]],el=u.filter(i=>!g[i]&&i!=p[a]&&i!=p[b]&&cd[i]&m);if(el.length)return{t:'np',elim:el.map(i=>[i,cd[i]&m]),cells:[p[a],p[b]].concat(el),d:[1,2,3,4,5,6,7,8,9].filter(v=>m>>v&1).join(' y ')}}}
+ for(let v=1;v<10;v++)for(const o of[0,9])for(let a=0;a<9;a++)for(let b=a+1;b<9;b++){const A=units[o+a].filter(i=>!g[i]&&cd[i]>>v&1),B=units[o+b].filter(i=>!g[i]&&cd[i]>>v&1);if(A.length!=2||B.length!=2)continue;const pa=A.map(i=>o?i/9|0:i%9),pb=B.map(i=>o?i/9|0:i%9);if(pa[0]!=pb[0]||pa[1]!=pb[1])continue;const el=[];for(const q of pa)for(const i of units[(o?0:9)+q])if(!g[i]&&!A.includes(i)&&!B.includes(i)&&cd[i]>>v&1)el.push(i);if(el.length)return{t:'xw',elim:el.map(i=>[i,1<<v]),cells:A.concat(B,el),d:v}}
+ return null;
+}
+function solveT(g,one){
+ const cd=g.map((v,i)=>v?0:cands(g,i)),used={};let first=null;
+ for(let n=0;n<500;n++){
+  if(g.every(x=>x))return{used,done:true};
+  const s=nextStep(g,cd);if(!s)return{used,done:false,first};
+  used[s.t]=1;first=first||s;
+  if(s.set){const[i,v]=s.set;if(one)return{first,set:s.set};g[i]=v;cd[i]=0;for(const j of PE[i])cd[j]&=~(1<<v)}
+  else for(const[i,m]of s.elim)cd[i]&=~m;
+ }
+ return{used,done:false,first};
+}
+const valid=g=>g.every((v,i)=>{if(!v)return true;g[i]=0;const ok=cands(g,i)>>v&1;g[i]=v;return !!ok});
+function sol81(p){if(!valid(p)||count(p.slice(),2)==0)return'Este puzle no tiene solución: revisa los números.';if(count(p.slice(),2)>1)return'Tiene varias soluciones: faltan números iniciales.';const s=p.slice();fill(s,Math.random);return s}
+const rtxt=r=>'Este puzle exige: '+(Object.keys(r.used).sort((a,b)=>RK[a]-RK[b]).map(t=>TX[t][0]).join(', ')||'—')+(r.done?'.':' y probar hipótesis.');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const dk=d=>{d=d||new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+let ST=load('sdk-st',{best:{},won:{},streak:0,last:0}),S=load('sdk-g',null);ST.tech=ST.tech||{};if(S&&!S.rt)S=null;
+if(load('sdk-th','d')=='d')document.body.classList.add('d');
+$('th').onclick=()=>{document.body.classList.toggle('d');store('sdk-th',document.body.classList.contains('d')?'d':'l')};
+function menu(){
+ let h='';if(S&&!S.done&&!S.edit)h+=`<button class="lv" style="--c:#7f8c99" onclick="show()"><span><b>Continuar partida</b><small>${lvn(S.lv)} · ${fmt(S.t)} · ${'♥'.repeat(3-S.mist)}</small></span></button>`;
+ for(const k in LV){const l=LV[k],b=ST.best[k],dn=k=='diario'&&ST.last==dk();h+=`<button class="lv" style="--c:${l[2]}" onclick="start('${k}')"><span><b>${l[0]}</b><small>${l[3]}</small></span><i>${dn?'Hecho hoy ✓':b?'Récord '+fmt(b):''}</i></button>`}
+ h+=`<div class="op2"><label><input type="checkbox" id="tt"> Contrarreloj</label><label>Rival IA <select id="rv"><option value="0">ninguno</option><option value="14">lento</option><option value="8">normal</option><option value="4">rápido</option></select></label></div><div class="row"><button class="ib" onclick="editor()">Crear puzle</button><button class="ib" onclick="imp(prompt('Pega el código (81 cifras, 0 = vacía):'))">Importar código</button><button class="ib" onclick="learn()">Técnicas</button></div>`;
+ const w=Object.values(ST.won).reduce((a,b)=>a+b,0),tc=Object.keys(RK).filter(t=>ST.tech[t]).map(t=>TX[t][0]+' ×'+ST.tech[t]).join(' · ');
+ h+=`<div class="st"><div><b>${w}</b>resueltos</div><div><b>${ST.streak}</b>racha diaria</div></div>`+(tc?`<div class="tc">Técnicas en tus puzles resueltos: ${tc}</div>`:'');
+ $('menu').innerHTML=h;$('tt').checked=!!ST.tt;$('rv').value=ST.ai||0;$('menu').hidden=false;$('game').hidden=true;
+}
+function start(lv){
+ $('ov').hidden=false;$('ov').innerHTML='<div><p>Generando puzle…</p></div>';
+ setTimeout(()=>{
+  const seed=lv=='diario'?dk():Date.now()%1e9,n=lv=='diario'?6:lv=='imposible'?4:1;let best=null;
+  for(let k=0;k<n;k++){const r=make(LV[lv][1],seed+k*7919),c=r.pz.filter(x=>x).length,t=solveT(r.pz.slice()),sc=Object.keys(t.used).reduce((m,x)=>Math.max(m,RK[x]),0)*10+(t.done?0:60)-c/100;if(!best||sc>best.sc)best={...r,sc}}
+  begin(lv,best.pz,best.sol);
+ },40);
+}
+function begin(lv,pz,sol){
+ ST.tt=$('tt').checked;ST.ai=+$('rv').value;store('sdk-st',ST);
+ const T={facil:600,medio:900,dificil:1200,imposible:1800,diario:2400,custom:1200};
+ S={lv,sol,giv:pz.map(x=>!!x),g:pz.slice(),nt:Array(81).fill(0),sel:-1,notes:false,hist:[],mist:0,hints:0,t:0,done:false,tl:ST.tt?T[lv]:0,ai:ST.ai,bn:0,tot:pz.filter(x=>!x).length,rt:solveT(pz.slice())};
+ $('ov').hidden=true;save();show();
+}
+function editor(){S={lv:'custom',edit:true,sol:Array(81).fill(0),giv:Array(81).fill(false),g:Array(81).fill(0),nt:Array(81).fill(0),sel:-1,notes:false,hist:[],mist:0,hints:0,t:0,done:false,tl:0,ai:0,bn:0,tot:0};show()}
+function imp(c){if(c===null)return;c=(c||'').replace(/\s/g,'').replace(/\./g,'0');if(!/^\d{81}$/.test(c))return alert('El código debe tener 81 cifras (0 = casilla vacía).');const p=[...c].map(Number),r=sol81(p);typeof r=='string'?alert(r):begin('custom',p,r)}
+function learn(){$('ov').hidden=false;$('ov').innerHTML=`<div style="text-align:left;max-height:80vh;overflow:auto"><h2>Técnicas</h2>${Object.keys(TX).map(t=>`<p><b>${TX[t][0]}.</b> ${TX[t][1]}</p>`).join('')}<p>En una partida, la Pista te enseña la técnica aplicada a tu tablero.</p><button class="g" onclick="$('ov').hidden=true">Cerrar</button></div>`}
+function show(){$('menu').hidden=true;$('game').hidden=false;$('lb').textContent=S.edit?'Editor':lvn(S.lv)+' · '+S.giv.filter(x=>x).length+' números iniciales';$('pl').hidden=!S.edit;$('sh').hidden=!!S.edit;$('hm').textContent=S.edit?'Escribe los números iniciales y pulsa «Validar y jugar». Debe tener una única solución.':rtxt(S.rt);draw()}
+function save(){store('sdk-g',{...S,hist:[]})}
+function snap(){S.hist.push([S.g.slice(),S.nt.slice()]);if(S.hist.length>300)S.hist.shift()}
+function clean(i){const v=S.g[i];for(const j of PE[i])S.nt[j]&=~(1<<v)}
+function over(m){S.done=true;store('sdk-g',null);$('ov').hidden=false;$('ov').innerHTML=`<div><h2>Partida perdida</h2><p>${m}</p><button onclick="retry()">Reintentar este puzle</button><button class="g" onclick="$('ov').hidden=true;menu()">Menú</button></div>`}
+function retry(){begin(S.lv,S.sol.map((v,i)=>S.giv[i]?v:0),S.sol)}
+function put(v){
+ const i=S.sel;if(i<0||S.giv[i]||S.done)return;
+ if(S.edit){S.g[i]=v;draw();return}
+ if(S.notes&&v){if(S.g[i])return;snap();S.nt[i]^=1<<v}
+ else{if(S.g[i]==v)return;snap();S.g[i]=v;S.nt[i]=0;if(v){if(v!=S.sol[i]){S.mist++;if(S.mist>=3){draw();return over('Has agotado las 3 vidas.')}}else clean(i)}}
+ S.hp=S.hl=null;save();draw();win();
+}
+const hm=s=>`<b>${TX[s.t][0]}.</b> ${TX[s.t][1]}`+(s.t=='hs'?' Mira '+UN(s.u)+'.':'')+(s.elim?` Descarta el ${s.d} en las celdas marcadas.`:'')+' Pulsa Pista otra vez para ver el número.';
+function hint(){
+ if(S.done||S.edit)return;
+ if(S.hp){const[i,v]=S.hp.set;snap();S.g[i]=v;S.nt[i]=0;clean(i);S.sel=i;S.hp=S.hl=null;$('hm').textContent='';save();draw();return win()}
+ if(S.hints>=3)return;
+ if(S.g.some((v,i)=>v&&v!=S.sol[i])){$('hm').textContent='Hay un número mal (en rojo): bórralo antes de pedir pista.';return}
+ const r=solveT(S.g.slice(),1);S.hints++;
+ if(!r.set){$('hm').textContent='Aquí no sirve ninguna técnica de las enseñadas: toca probar una hipótesis y descartarla.';draw();return}
+ S.hp={...r.first,set:r.set};S.hl=S.hp.cells;$('hm').innerHTML=hm(S.hp);draw();
+}
+function win(){
+ if(S.done||!S.g.every((v,i)=>v==S.sol[i]))return;
+ S.done=true;store('sdk-g',null);const l=S.lv;let x='';
+ ST.won[l]=(ST.won[l]||0)+1;
+ if(!S.hints&&l!='custom'&&(!ST.best[l]||S.t<ST.best[l])){ST.best[l]=S.t;x+='<p><b>¡Nuevo récord!</b></p>'}
+ for(const t in S.rt.used)ST.tech[t]=(ST.tech[t]||0)+1;
+ if(S.ai)x+=`<p>Has ganado el duelo a la IA (${S.bn}/${S.tot}).</p>`;
+ if(l=='diario'&&ST.last!=dk()){ST.streak=ST.last==dk(new Date(Date.now()-864e5))?ST.streak+1:1;ST.last=dk()}
+ store('sdk-st',ST);
+ $('ov').hidden=false;$('ov').innerHTML=`<div><h2>¡Resuelto!</h2><p>${lvn(l)} · ${fmt(S.t)}</p><p>${S.mist} errores · ${S.hints} pistas</p>${x}<button onclick="start('${l=='diario'||l=='custom'?'imposible':l}')">Otro puzle</button><button class="g" onclick="$('ov').hidden=true;menu()">Menú</button></div>`;
+}
+function hud(){
+ $('tm').textContent=S.edit?'':fmt(S.tl?Math.max(0,S.tl-S.t):S.t);$('ms').textContent=S.edit?'':'♥'.repeat(3-S.mist)+'♡'.repeat(S.mist);
+ const m=S.g.filter((v,i)=>!S.giv[i]&&v==S.sol[i]).length;$('pr').textContent=S.ai?`Tú ${m}/${S.tot} · IA ${S.bn}/${S.tot}`:'';
+}
+function draw(){
+ const sv=S.sel>=0?S.g[S.sel]:0,sr=S.sel/9|0,sc=S.sel%9;let h='';
+ for(let i=0;i<81;i++){
+  const r=i/9|0,c=i%9,v=S.g[i];let k='c';
+  if(S.sel>=0){if(i==S.sel)k+=' s';else if(r==sr||c==sc||(r/3|0)==(sr/3|0)&&(c/3|0)==(sc/3|0))k+=' p';if(sv&&v==sv&&i!=S.sel)k+=' m'}
+  if(S.giv[i])k+=' g';else if(!S.edit&&v&&v!=S.sol[i])k+=' e';
+  if(S.hl&&S.hl.includes(i))k+=' h';
+  if(c%3==2&&c<8)k+=' br';if(r%3==2&&r<8)k+=' bb';
+  let x=v||'';
+  if(!v&&S.nt[i]){x='<i>';for(let d=1;d<10;d++)x+='<b>'+(S.nt[i]>>d&1?d:'')+'</b>';x+='</i>'}
+  h+=`<div class="${k}" data-i="${i}">${x}</div>`;
+ }
+ $('b').innerHTML=h;
+ const cn=Array(10).fill(0);S.g.forEach((v,i)=>{if(v&&v==S.sol[i])cn[v]++});
+ let p='';for(let d=1;d<10;d++)p+=`<button data-v="${d}" ${cn[d]>8?'disabled':''}>${d}<small>${9-cn[d]}</small></button>`;
+ $('n').innerHTML=p;hud();$('no').classList.toggle('on',S.notes);$('hi').innerHTML='💡<br>Pista '+(3-S.hints);
+}
+$('b').onclick=e=>{const c=e.target.closest('.c');if(c&&S){S.sel=+c.dataset.i;draw()}};
+$('n').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)put(+b.dataset.v)};
+$('er').onclick=()=>put(0);$('hi').onclick=hint;
+$('no').onclick=()=>{S.notes=!S.notes;draw()};
+$('au').onclick=()=>{if(S.done||S.edit)return;snap();for(let i=0;i<81;i++)if(!S.g[i])S.nt[i]=cands(S.g,i);save();draw()};
+const undo=()=>{const h=S.hist.pop();if(h&&!S.done){S.g=h[0];S.nt=h[1];S.hp=S.hl=null;save();draw()}};
+$('ud').onclick=undo;$('bk').onclick=()=>{if(S.edit)S=null;else save();menu()};
+$('sh').onclick=()=>{const c=S.g.map((v,i)=>S.giv[i]?v:0).join(''),ok=()=>$('hm').textContent='Código copiado: tu amigo puede importarlo y comparar tiempos.';try{navigator.clipboard.writeText(c).then(ok,()=>prompt('Copia el código:',c))}catch(e){prompt('Copia el código:',c)}};
+$('pl').onclick=()=>{const r=sol81(S.g.slice());typeof r=='string'?$('hm').textContent=r:begin('custom',S.g.slice(),r)};
+document.onkeydown=e=>{
+ if(!S||$('game').hidden||!$('ov').hidden)return;const k=e.key;
+ if(k>='1'&&k<='9')put(+k);else if(k=='0'||k=='Backspace'||k=='Delete')put(0);
+ else if(k=='n'||k=='N'){S.notes=!S.notes;draw()}else if(k=='z'||k=='Z')undo();
+ else if(k.startsWith('Arrow')){e.preventDefault();let i=S.sel<0?40:S.sel;const r=i/9|0,c=i%9;S.sel=k=='ArrowUp'?((r+8)%9)*9+c:k=='ArrowDown'?((r+1)%9)*9+c:k=='ArrowLeft'?r*9+(c+8)%9:r*9+(c+1)%9;draw()}
+};
+setInterval(()=>{
+ if(!S||S.done||S.edit||$('game').hidden||document.hidden)return;S.t++;
+ if(S.tl&&S.t>=S.tl){hud();return over('Se acabó el tiempo.')}
+ if(S.ai&&S.t%S.ai==0){S.bn++;if(S.bn>=S.tot){hud();return over('La IA ha terminado antes que tú.')}}
+ if(S.t%5==0)save();hud();
+},1000);
+menu();
+</script></body></html>
