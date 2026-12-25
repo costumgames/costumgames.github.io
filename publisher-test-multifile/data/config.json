@@ -1,0 +1,5 @@
+{
+  "title": "CG Multi-file Test",
+  "testLabel": "JSON y rutas relativas OK",
+  "purpose": "Comprobar que la publicación conserva archivos y carpetas"
+}

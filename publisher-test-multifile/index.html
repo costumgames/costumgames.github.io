@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proyecto de prueba para comprobar la publicación de múltiples archivos y recursos.">
+  <title>CG Multi-file Test</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="panel">
+    <img class="logo" src="images/objetivo.svg" alt="Objetivo de prueba">
+    <p class="eyebrow">COSTUMGAMES · TEST DE PUBLICACIÓN</p>
+    <h1>Prueba de recursos</h1>
+    <p class="intro">Pulsa el objetivo para sumar puntos. Esta prueba utiliza CSS, JavaScript, SVG, JSON y audio en carpetas separadas.</p>
+    <section class="game">
+      <img id="target" src="images/objetivo.svg" alt="Objetivo pulsable">
+      <div class="score-wrap">
+        <span class="score-label">PUNTUACIÓN</span>
+        <strong id="score">0</strong>
+      </div>
+      <button id="reset" type="button">Reiniciar</button>
+    </section>
+    <p id="status" role="status">Cargando configuración…</p>
+    <p class="paths">Recursos: <code>css/</code> · <code>js/</code> · <code>images/</code> · <code>audio/</code> · <code>data/</code></p>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
