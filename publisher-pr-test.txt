@@ -1,0 +1,8 @@
+Prueba controlada de permisos de Pull Request.
+
+Repositorio: costumgames/costumgames.github.io
+Rama temporal: publisher-pr-permission-test
+Creado por: CostumGames Publisher
+Fecha: 2026-12-25T12:03:00.796Z
+
+Este archivo solo existe en la rama temporal de prueba y no debe llegar a main.
